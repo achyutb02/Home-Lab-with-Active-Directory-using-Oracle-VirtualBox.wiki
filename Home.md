@@ -37,4 +37,51 @@ In this project, I set up a home lab environment to run Active Directory using O
      virtual network).
 ## Step 4: Set Up Active Directory
 1. Assign IP Addresses:
-* Go to Network and Sharing Center > Change adapter settings.
+  * I accessed Network and Sharing Center > Change adapter settings and assigned a static IP address to the internal network adapter (e.g., 192.168.1.1). This step was necessary for the domain controller to have a consistent network address.
+Installing Active Directory Domain Services:
+
+In Server Manager, I navigated to Add roles and features and selected Active Directory Domain Services.
+After completing the wizard, I promoted the server to a domain controller and created a new domain with the name example.com.
+Setting Up DHCP:
+
+I added the DHCP Server role through Server Manager to enable automatic IP address assignment for the client machines on the internal network.
+I configured a DHCP scope with a range of IP addresses that the DHCP server would distribute.
+
+## Step 5
+
+Creating Users with PowerShell:
+
+To streamline user creation, I used PowerShell to generate multiple users in Active Directory. I executed the following script:
+
+`for ($i=1; $i -le 1000; $i++) {
+  New-ADUser -Name "User$i" -SamAccountName "User$i" -UserPrincipalName "User$i@example.com" -Path "OU=Users,DC=example,DC=com" -AccountPassword (ConvertTo-SecureString "Password1" -AsPlainText -Force) -Enabled $true
+}
+`
+
+## Step 5: Creating the Client Virtual Machine
+Creating a New Virtual Machine for Windows 10:
+
+I followed the same procedure as for the domain controller, naming this VM Client1.
+I allocated 2 GB of RAM and created a virtual hard disk with the default settings.
+Configuring the Network:
+
+I ensured the network adapter for this VM was set to the internal network to facilitate communication with the domain controller.
+Installing Windows 10:
+
+I started the VM, selected the Windows 10 ISO, and completed the installation process.
+Joining the Domain:
+
+After installation, I accessed System Properties > Computer Name and joined the domain example.com.
+I used one of the domain accounts created earlier to log in and ensure proper domain integration.
+
+## Step 6: Testing and Verification
+Logging into Client1 with a Domain Account:
+
+I logged into the Windows 10 client using a domain account to verify that the domain controller was correctly managing user accounts and policies.
+Verifying Network Connectivity:
+
+I checked that the client machine had internet access through the domain controller and confirmed that the virtual network was functioning as expected.
+
+## Conclusion
+Through this project, I successfully set up a basic home lab environment with Active Directory using Oracle VirtualBox. This setup has provided me with hands-on experience in managing Windows networks and understanding the role of Active Directory. The knowledge gained from this exercise will be valuable for more advanced network configurations and administrative tasks in the future.
+
